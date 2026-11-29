@@ -1,37 +1,35 @@
-from playwright.sync_api import Playwright, sync_playwright, expect
+import pytest
+from playwright.sync_api import expect
+
 from saucedemo.src.pages.LoginPage import LoginPage
-from saucedemo.src.pages.ProductListPage import ProductListPage
 
 
+@pytest.mark.smoke
 def test_add_to_cart(set_up_tear_down) -> None:
     page = set_up_tear_down
-    credentials = {'username': 'standard_user', 'password': 'secret_sauce'}
-    # Login
-    login_p = LoginPagee(page)
-    products_p = login_p.do_login(credentials)
-    expect(products_p._products_header).to_have_text("Products")
+    credentials = {"username": "standard_user", "password": "secret_sauce"}
 
-    product_name = 'Sauce Labs Backpack'
-    products_p.click_add_to_cart_or_remove(product_name)
+    login_page = LoginPage(page)
+    products_page = login_page.do_login(credentials)
+    expect(products_page.product_header).to_have_text("Products")
 
-    expect(products_p.get_add_remove_cart_locator(product_name)).to_have_text('Remove')
+    product_name = "Sauce Labs Backpack"
+    products_page.click_add_to_cart_or_remove(product_name)
+
+    expect(products_page.get_add_remove_cart_locator(product_name)).to_have_text("Remove")
 
 
+@pytest.mark.regression
 def test_remove_product_from_cart(set_up_tear_down) -> None:
     page = set_up_tear_down
-    credentials = {'username': 'standard_user', 'password': 'secret_sauce'}
-    # Login
-    login_p = LoginPagee(page)
-    products_p = login_p.do_login(credentials)
-    expect(products_p._products_header).to_have_text("Products")
+    credentials = {"username": "standard_user", "password": "secret_sauce"}
 
-    product_name = 'Sauce Labs Backpack'
-    products_p.click_add_to_cart_or_remove(product_name)
-    products_p.click_add_to_cart_or_remove(product_name)
+    login_page = LoginPage(page)
+    products_page = login_page.do_login(credentials)
+    expect(products_page.product_header).to_have_text("Products")
 
-    expect(products_p.get_add_remove_cart_locator(product_name)).to_have_text('Add to cart')
+    product_name = "Sauce Labs Backpack"
+    products_page.click_add_to_cart_or_remove(product_name)
+    products_page.click_add_to_cart_or_remove(product_name)
 
-
-
-
-
+    expect(products_page.get_add_remove_cart_locator(product_name)).to_have_text("Add to cart")
