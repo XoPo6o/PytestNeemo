@@ -2,7 +2,7 @@
 
 A Python UI automation project for the [SauceDemo](https://www.saucedemo.com/) practice application.
 
-The repository demonstrates browser testing with **Pytest**, **Playwright (Python)**, and the **Page Object Model (POM)**.
+The repository demonstrates browser testing with **Pytest**, **Playwright (Python)**, the **Page Object Model (POM)**, and **Allure Report**.
 
 ## Tech stack
 
@@ -10,6 +10,7 @@ The repository demonstrates browser testing with **Pytest**, **Playwright (Pytho
 - Pytest
 - Playwright for Python
 - pytest-playwright
+- Allure Pytest adapter
 
 ## Covered scenarios
 
@@ -20,12 +21,14 @@ The repository demonstrates browser testing with **Pytest**, **Playwright (Pytho
 | Checkout | Complete a demo checkout |
 | Session | Logout |
 
+The current CI suite contains **8 UI tests** and runs in Chromium.
+
 ## Project structure
 
 ```text
 saucedemo/
 ├── src/
-│   └── pages/              # Page Object Model classes
+│   └── pages/              # Page Object Model classes with Allure steps
 └── tests/
     ├── login/              # Authentication and logout tests
     ├── cart/               # Cart scenarios
@@ -49,7 +52,7 @@ python -m pip install -r requirements.txt
 playwright install chromium
 ```
 
-On Windows PowerShell, activate the environment with:
+On Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -71,20 +74,31 @@ pytest saucedemo/tests/cart -v
 pytest saucedemo/tests/checkout -v
 ```
 
-Run tests by marker:
+Run by marker:
 
 ```bash
 pytest -m smoke -v
 pytest -m regression -v
 ```
 
-## CI
+Generate Allure results locally:
+
+```bash
+pytest --alluredir=allure-results
+allure serve allure-results
+```
+
+## CI and reports
 
 GitHub Actions runs the UI suite on pushes to `main` and `qa/**` branches, on pull requests targeting `main`, and via manual dispatch.
 
-The workflow installs Python dependencies and Chromium, executes Pytest, and uploads the JUnit XML report as a workflow artifact.
+The workflow:
+1. Installs Python dependencies, Java, and Chromium.
+2. Executes the UI tests and produces JUnit and Allure results.
+3. Generates a static Allure HTML report.
+4. Uploads the JUnit file and HTML report as workflow artifacts.
 
-**Execution status:** the workflow has been configured, but test results are not claimed until a GitHub Actions run completes successfully.
+The latest validated run completed **8 passed, 0 failed**. Reports are attached to each successful workflow run.
 
 ## Test environment
 
