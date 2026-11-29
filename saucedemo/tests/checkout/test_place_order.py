@@ -1,9 +1,15 @@
+import allure
 import pytest
 from playwright.sync_api import expect
 
 from saucedemo.src.pages.LoginPage import LoginPage
 
 
+@allure.epic("SauceDemo")
+@allure.feature("Checkout")
+@allure.story("Complete demo checkout")
+@allure.severity(allure.severity_level.CRITICAL)
+@allure.title("User can complete the demo checkout flow")
 @pytest.mark.smoke
 def test_place_order(set_up_tear_down) -> None:
     page = set_up_tear_down
