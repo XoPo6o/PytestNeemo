@@ -1,8 +1,10 @@
+import pytest
 from playwright.sync_api import expect
 
 from saucedemo.src.pages.LoginPage import LoginPage
 
 
+@pytest.mark.smoke
 def test_add_to_cart(set_up_tear_down) -> None:
     page = set_up_tear_down
     credentials = {"username": "standard_user", "password": "secret_sauce"}
@@ -17,6 +19,7 @@ def test_add_to_cart(set_up_tear_down) -> None:
     expect(products_page.get_add_remove_cart_locator(product_name)).to_have_text("Remove")
 
 
+@pytest.mark.regression
 def test_remove_product_from_cart(set_up_tear_down) -> None:
     page = set_up_tear_down
     credentials = {"username": "standard_user", "password": "secret_sauce"}
