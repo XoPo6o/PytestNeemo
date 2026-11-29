@@ -1,15 +1,16 @@
 import pytest
-from playwright.sync_api import Playwright, sync_playwright, expect
+from playwright.sync_api import expect
+
 from saucedemo.src.pages.LoginPage import LoginPage
-from saucedemo.src.pages.ProductListPage import ProductListPage
 
 
+@pytest.mark.regression
 def test_logout(set_up_tear_down) -> None:
     page = set_up_tear_down
-    credentials = {'username': 'standard_user', 'password': 'secret_sauce'}
-    # Login
-    login_p = LoginPage(page)
-    products_p = login_p.do_login(credentials)
-    products_p.do_logout()
+    credentials = {"username": "standard_user", "password": "secret_sauce"}
 
-    expect(login_p.login_button).to_have_text("Login")
+    login_page = LoginPage(page)
+    products_page = login_page.do_login(credentials)
+    products_page.do_logout()
+
+    expect(login_page.login_button).to_have_text("Login")
