@@ -1,9 +1,15 @@
+import allure
 import pytest
 from playwright.sync_api import expect
 
 from saucedemo.src.pages.LoginPage import LoginPage
 
 
+@allure.epic("SauceDemo")
+@allure.feature("Authentication")
+@allure.story("Logout")
+@allure.severity(allure.severity_level.NORMAL)
+@allure.title("User can log out successfully")
 @pytest.mark.regression
 def test_logout(set_up_tear_down) -> None:
     page = set_up_tear_down

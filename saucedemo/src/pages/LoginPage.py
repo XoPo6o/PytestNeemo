@@ -1,3 +1,5 @@
+import allure
+
 from saucedemo.src.pages.ProductListPage import ProductListPage
 
 
@@ -9,15 +11,19 @@ class LoginPage:
         self._login_btn = page.get_by_role("button", name="Login")
         self._error_message = page.locator("[data-test='error']")
 
+    @allure.step("Enter username")
     def enter_username(self, username):
         self._username.fill(username)
 
+    @allure.step("Enter password")
     def enter_password(self, password):
         self._password.fill(password)
 
+    @allure.step("Click Login")
     def click_login(self):
         self._login_btn.click()
 
+    @allure.step("Log in with provided credentials")
     def do_login(self, credentials):
         self.enter_username(credentials["username"])
         self.enter_password(credentials["password"])

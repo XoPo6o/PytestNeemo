@@ -1,3 +1,5 @@
+import allure
+
 from saucedemo.src.pages.CartPage import CartPage
 
 
@@ -13,12 +15,15 @@ class ProductListPage:
     def product_header(self):
         return self._products_header
 
+    @allure.step("Open navigation menu")
     def click_burger_menu_btn(self):
         self._burger_menu.click()
 
+    @allure.step("Click logout")
     def click_logout(self):
         self._logout_btn.click()
 
+    @allure.step("Log out")
     def do_logout(self):
         self.click_burger_menu_btn()
         self.click_logout()
@@ -31,10 +36,12 @@ class ProductListPage:
             "xpath=../../following-sibling::div//button"
         )
 
+    @allure.step("Add or remove product: {product}")
     def click_add_to_cart_or_remove(self, product):
         self.get_add_remove_cart_locator(product).click()
         return self
 
+    @allure.step("Open shopping cart")
     def click_cart_icon(self):
         self._cart_icon.click()
         return CartPage(self.page)
